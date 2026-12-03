@@ -1,49 +1,737 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* configuración general */
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #fafafa;
+    --fg: #151515;
+    --muted: #666666;
+    --line: #d6d6d6;
+    --panel: #f0f0f0;
+    --header: 76px;
+    --photo-shadow: rgba(0, 0, 0, 0.24);
+}
+
+
+/* variables del modo oscuro */
+
+[data-theme="dark"] {
+    --bg: #101010;
+    --fg: #f4f4f4;
+    --muted: #aaaaaa;
+    --line: #333333;
+    --panel: #191919;
+    --photo-shadow: rgba(255, 255, 255, 0.17);
+}
+
+
+/* estilos base */
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    padding: 10px 14px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 104px);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: clamp(38px, 5vw, 70px);
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+h3 {
+    font-size: 23px;
+    letter-spacing: -0.04em;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 650px;
+    font-size: 16px;
+}
+
+
+/* encabezado */
+
+header {
+    position: relative;
+    z-index: 10;
+    height: var(--header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+}
+
+
+/* logotipo */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 130px;
+    height: 100%;
+    gap: 3px;
+    color: var(--fg);
+}
+
+/* contenedor de los logotipos */
+
+.logo-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 40px;
+    overflow: hidden;
+}
+
+/* dimensiones de los logotipos */
+
+.logo img {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* nombre debajo del logotipo */
+
+.logo-name {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* visibilidad de los logotipos según el tema */
+
+.logo .logo-white {
+    display: none;
+}
+
+[data-theme="dark"] .logo .logo-black {
+    display: none;
+}
+
+[data-theme="dark"] .logo .logo-white {
+    display: block;
+}
+
+/* navegación principal */
+
+nav {
+    display: flex;
+    gap: 25px;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+nav a {
+    color: var(--muted);
+}
+
+nav a.active,
+nav a:hover {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+
+/* botón del menú móvil */
+
+.menu {
+    display: none;
+}
+
+
+/* botón para cambiar el tema */
+
+#theme {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 0;
+    border-radius: 50%;
+}
+
+#theme svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* visibilidad de los iconos del tema */
+
+#theme .sun,
+[data-theme="dark"] #theme .moon {
+    display: none;
+}
+
+[data-theme="dark"] #theme .sun {
+    display: block;
+}
+
+
+/* contenedor principal y desplazamiento */
+
+main {
+    height: calc(100dvh - var(--header));
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+
+/* configuración general de las secciones */
+
+section {
+    position: relative;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 64px 10% 80px;
+    border-bottom: 1px solid var(--line);
+    scroll-snap-align: start;
+}
+
+.inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* texto superior de cada sección */
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+
+/* sección de inicio */
+
+#inicio {
+    padding-top: 38px;
+    padding-bottom: 78px;
+    overflow: hidden;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: clamp(24px, 5vw, 78px);
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 6.4vw, 96px);
+}
+
+.hero .eyebrow {
+    letter-spacing: 1.35px;
+}
+
+
+/* contenedor de la fotografía */
+
+.portrait {
+    --portrait-height: clamp(390px, min(70vh, 43vw), 590px);
+
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    min-width: 0;
+    height: var(--portrait-height);
+    display: grid;
+    place-items: center;
+    padding: 0 0 32px;
+}
+
+
+/* contenedor para ajustar los espacios transparentes */
+
+.portrait-image {
+    position: relative;
+    width: min(100%, calc((var(--portrait-height) - 32px) * 0.60565));
+    aspect-ratio: 579 / 956;
+}
+
+
+/* fotografía y sombra de la silueta */
+
+.portrait-photo {
+    position: absolute;
+    display: block;
+    width: 159.93%;
+    height: auto;
+    max-width: none;
+    top: -42.47%;
+    left: -34.2%;
+    z-index: 1;
+    filter: drop-shadow(0 12px 18px var(--photo-shadow));
+    transition: filter 0.25s ease;
+}
+
+
+/* nombre debajo de la fotografía */
+
+.portrait figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 278px);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.35px;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+
+/* contenedor de botones */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+
+/* botones generales */
+
+.btn {
+    display: inline-block;
+    padding: 15px 22px;
+    border: 1px solid var(--fg);
+    font-size: 14px;
+}
+
+.primary {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+
+/* enlaces para desplazarse entre secciones */
+
+.section-link {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+}
+
+.section-link:hover,
+.section-link:focus-visible {
+    color: var(--fg);
+}
+
+.section-link:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+}
+
+.section-link svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* distribución de tarjetas */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+}
+
+
+/* tarjetas de tecnologías, proyectos y servicios */
+
+.tile {
+    border: 1px solid var(--line);
+    padding: 26px;
+    min-height: 150px;
+}
+
+.tile small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.tile p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* etiquetas de tecnologías */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tags span {
+    border: 1px solid var(--line);
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+
+/* distribución de la sección sobre mí */
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+}
+
+
+/* información personal */
+
+.facts {
+    border-top: 1px solid var(--line);
+}
+
+.fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.fact span {
+    color: var(--muted);
+}
+
+/* estado de los proyectos */
+
+.project-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* indicador de estado */
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+/* características de los servicios */
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+/* elementos de la lista */
+
+.service-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* indicador de cada característica */
+
+.service-list li::before {
+    content: "";
+    width: 12px;
+    height: 1px;
+    background: var(--fg);
+    flex-shrink: 0;
+}
+
+/* sección de contacto */
+
+#contacto {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 64px 0 0;
+    border-bottom: 0;
+}
+
+#contacto .inner {
+    width: 80%;
+    margin: auto;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* botones de contacto */
+
+.contact .btn {
+    transition: background .2s ease, color .2s ease;
+}
+
+.contact .btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+}
+
+.contact .primary:hover {
+    background: var(--bg);
+    color: var(--fg);
+}
+
+/* botones deshabilitados */
+
+.contact .btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* enlace de regreso al inicio en contacto */
+
+#contacto .section-link {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin: 24px 0 12px;
+}
+
+
+/* pie de página */
+
+#contacto .footer {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding: 18px 6%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+
+/* media query para tablets y dispositivos móviles */
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 0 5%;
+        gap: 10px;
+    }
+
+    .logo {
+    width: 105px;
+    }
+
+    .logo-mark {
+        height: 34px;
+    }
+
+    .logo-name {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: var(--header);
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 24px;
+        z-index: 5;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+        margin-left: auto;
+    }
+
+    main {
+        scroll-snap-type: y proximity;
+    }
+
+    section {
+        padding: 48px 6% 78px;
+    }
+
+    #inicio {
+        padding: 42px 6% 78px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 9.4vw, 76px);
+    }
+
+    .portrait {
+        --portrait-height: clamp(330px, 85vw, 480px);
+
+        width: min(100%, 430px);
+        margin: auto;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tile {
+        min-height: 0;
+    }
+
+    #contacto {
+        padding-top: 48px;
+    }
+
+    #contacto .inner {
+        width: 88%;
+    }
+}
+
+
+/* media query para pantallas de escritorio con poca altura */
+
+@media (max-height: 660px) and (min-width: 801px) {
+
+    #inicio {
+        padding-top: 25px;
+        padding-bottom: 72px;
+    }
+
+    .portrait {
+        --portrait-height: 380px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 5.5vw, 76px);
+    }
+}
+
+
+/* media query para usuarios que prefieren reducir las animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    main {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+    }
+
+    .portrait-photo,
+    .section-link {
+        transition: none;
+    }
 }
