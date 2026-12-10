@@ -19,11 +19,7 @@ export default function Hero() {
                     </h1>
 
                     <p>
-                        Soy Luis Martínez, estudiante de Ingeniería en
-                        Sistemas en Guatemala. Trabajo en la creación de
-                        sitios web, sistemas administrativos y automatización
-                        de procesos, buscando que cada proyecto sea funcional,
-                        seguro y fácil de utilizar.
+                        Soy Luis Martínez, estudiante de Ingeniería en Sistemas en Guatemala, con interés en el desarrollo web, la programación y la automatización de procesos. Actualmente, me encuentro fortaleciendo mis conocimientos mediante el aprendizaje continuo y la creación de proyectos personales que me permitan crecer como desarrollador de software.
                     </p>
 
                     {/* botones de navegación */}
@@ -51,8 +47,8 @@ export default function Hero() {
                         <Image
                             src="/foto.png"
                             alt="Retrato de Luis Martínez"
-                            width={900}
-                            height={1600}
+                            width={672}
+                            height={1016}
                             className="portrait-photo"
                             priority
                         />

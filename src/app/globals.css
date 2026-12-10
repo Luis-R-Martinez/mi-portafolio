@@ -1,4 +1,3 @@
-
 /* configuración general */
 
 * {
@@ -67,8 +66,8 @@ h1 {
 
 h2 {
     font-size: clamp(38px, 5vw, 70px);
-    letter-spacing: -0.055em;
     line-height: 1.05;
+    letter-spacing: -0.055em;
     margin-bottom: 25px;
 }
 
@@ -114,6 +113,7 @@ header {
     color: var(--fg);
 }
 
+
 /* contenedor de los logotipos */
 
 .logo-mark {
@@ -125,6 +125,7 @@ header {
     overflow: hidden;
 }
 
+
 /* dimensiones de los logotipos */
 
 .logo img {
@@ -134,6 +135,7 @@ header {
     height: auto;
     object-fit: contain;
 }
+
 
 /* nombre debajo del logotipo */
 
@@ -145,6 +147,7 @@ header {
     white-space: nowrap;
     line-height: 1;
 }
+
 
 /* visibilidad de los logotipos según el tema */
 
@@ -159,6 +162,7 @@ header {
 [data-theme="dark"] .logo .logo-white {
     display: block;
 }
+
 
 /* navegación principal */
 
@@ -290,39 +294,31 @@ section {
 /* contenedor de la fotografía */
 
 .portrait {
-    --portrait-height: clamp(390px, min(70vh, 43vw), 590px);
+    --portrait-height: clamp(300px, min(65dvh, 43vw), 550px);
 
-    position: relative;
-    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     margin: 0;
     min-width: 0;
-    height: var(--portrait-height);
-    display: grid;
-    place-items: center;
-    padding: 0 0 32px;
 }
 
 
-/* contenedor para ajustar los espacios transparentes */
+/* dimensiones de la fotografía */
 
 .portrait-image {
-    position: relative;
-    width: min(100%, calc((var(--portrait-height) - 32px) * 0.60565));
-    aspect-ratio: 579 / 956;
+    width: min(100%, calc(var(--portrait-height) * 672 / 1016));
 }
 
 
 /* fotografía y sombra de la silueta */
 
 .portrait-photo {
-    position: absolute;
     display: block;
-    width: 159.93%;
+    width: 100%;
     height: auto;
-    max-width: none;
-    top: -42.47%;
-    left: -34.2%;
-    z-index: 1;
     filter: drop-shadow(0 12px 18px var(--photo-shadow));
     transition: filter 0.25s ease;
 }
@@ -331,10 +327,6 @@ section {
 /* nombre debajo de la fotografía */
 
 .portrait figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
     width: min(100%, 278px);
     border-top: 1px solid var(--line);
     padding-top: 10px;
@@ -490,6 +482,7 @@ section {
     color: var(--muted);
 }
 
+
 /* estado de los proyectos */
 
 .project-status {
@@ -503,6 +496,7 @@ section {
     font-size: 12px;
 }
 
+
 /* indicador de estado */
 
 .status-dot {
@@ -512,6 +506,7 @@ section {
     background: var(--muted);
 }
 
+
 /* características de los servicios */
 
 .service-list {
@@ -519,6 +514,7 @@ section {
     padding: 0;
     margin: 24px 0 0;
 }
+
 
 /* elementos de la lista */
 
@@ -532,6 +528,7 @@ section {
     color: var(--muted);
 }
 
+
 /* indicador de cada característica */
 
 .service-list li::before {
@@ -541,6 +538,7 @@ section {
     background: var(--fg);
     flex-shrink: 0;
 }
+
 
 /* sección de contacto */
 
@@ -560,10 +558,11 @@ section {
     text-decoration: underline;
 }
 
+
 /* botones de contacto */
 
 .contact .btn {
-    transition: background .2s ease, color .2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .contact .btn:hover {
@@ -577,12 +576,14 @@ section {
     color: var(--fg);
 }
 
+
 /* botones deshabilitados */
 
 .contact .btn:disabled {
-    opacity: .4;
+    opacity: 0.4;
     cursor: not-allowed;
 }
+
 
 /* enlace de regreso al inicio en contacto */
 
@@ -611,13 +612,15 @@ section {
 
 @media (max-width: 800px) {
 
+    /* encabezado */
+
     header {
         padding: 0 5%;
         gap: 10px;
     }
 
     .logo {
-    width: 105px;
+        width: 105px;
     }
 
     .logo-mark {
@@ -628,6 +631,9 @@ section {
         font-size: 8px;
         letter-spacing: 1px;
     }
+
+
+    /* navegación móvil */
 
     nav {
         display: none;
@@ -651,6 +657,9 @@ section {
         margin-left: auto;
     }
 
+
+    /* desplazamiento y secciones */
+
     main {
         scroll-snap-type: y proximity;
     }
@@ -659,8 +668,14 @@ section {
         padding: 48px 6% 78px;
     }
 
+
+    /* sección de inicio */
+
     #inicio {
-        padding: 42px 6% 78px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 42px 6% 24px;
+        overflow: visible;
     }
 
     .hero {
@@ -672,12 +687,25 @@ section {
         font-size: clamp(46px, 9.4vw, 76px);
     }
 
-    .portrait {
-        --portrait-height: clamp(330px, 85vw, 480px);
 
-        width: min(100%, 430px);
-        margin: auto;
+    /* fotografía en dispositivos móviles */
+
+    .portrait {
+        --portrait-height: clamp(250px, 75vw, 340px);
     }
+
+
+    /* enlace de desplazamiento en el hero móvil */
+
+    #inicio .section-link {
+        position: static;
+        transform: none;
+        align-self: center;
+        margin-top: 24px;
+    }
+
+
+    /* distribución de contenido */
 
     .split {
         grid-template-columns: 1fr;
@@ -691,6 +719,9 @@ section {
     .tile {
         min-height: 0;
     }
+
+
+    /* sección de contacto */
 
     #contacto {
         padding-top: 48px;
